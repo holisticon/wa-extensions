@@ -18,5 +18,7 @@ jobs:
         run: npm run lint
       - name: Build Package
         run: npm run build
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium
       - name: Run Test Suite
         run: npm run test
