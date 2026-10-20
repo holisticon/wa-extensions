@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@holisticon/wa-extensions",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "author": "Holisticon AG <info@holisticon.de>",
+  "description": "Extensions for Web Awesome.",
+  "files": [
+    "dist",
+    "exports",
+    "src",
+    "!src/**/*.test.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/exports/main.d.ts",
+      "default": "./dist/exports/main.js"
+    }
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.0"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "11.19.1"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf ./dist && tsc -p tsconfig.build.json",
+    "format": "prettier --write .",
+    "lint": "prettier -c ."
+  },
+  "peerDependencies": {
+    "msw": "^2.10.5 || ^3.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "prettier": "^3.9.10",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "typescript": "^7.0.2"
+  }
+}
