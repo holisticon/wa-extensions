@@ -37,7 +37,7 @@
     "test": "echo 'done'"
   },
   "peerDependencies": {
-    "msw": "^2.10.5 || ^3.0.0"
+    "@awesome.me/webawesome": "^3.14.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
