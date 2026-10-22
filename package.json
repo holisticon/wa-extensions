@@ -39,7 +39,7 @@
     "build": "rm -rf ./dist && tsc -p tsconfig.build.json",
     "format": "prettier --write .",
     "lint": "prettier -c . && tsc --noEmit",
-    "serve:gallery": "npm run build && vite --config playwright/vite.config.ts",
+    "serve": "node ./test/server.ts",
     "test": "playwright test"
   },
   "dependencies": {

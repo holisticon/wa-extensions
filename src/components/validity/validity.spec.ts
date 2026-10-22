@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import type { WithInput } from "./validity.story.ts";
+import { expect, test } from "../../../test/test.ts";
+import type { WithInput } from "./validity.stories.ts";
 
 test("renders an interactive Web Awesome input in the default slot", async ({ mount }) => {
   const component = await mount("components/validity/validity/WithInput");

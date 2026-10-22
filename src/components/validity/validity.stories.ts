@@ -1,6 +1,6 @@
 import { html } from "lit";
 import "@awesome.me/webawesome/dist/components/input/input.js";
-import "@holisticon/wa-extensions/components/validity.js";
+import "./validity.js";
 
 export const WithInput = ({ invalid = false }: { invalid?: boolean } = {}) => html`
   <wx-validity .invalid=${invalid}>

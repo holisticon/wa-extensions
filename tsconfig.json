@@ -5,6 +5,7 @@
     "target": "ES2025",
     "skipLibCheck": true,
     "importHelpers": true,
+    "experimentalDecorators": true,
 
     /* Modules */
     "module": "NodeNext",
@@ -24,5 +25,5 @@
     "allowUnreachableCode": false,
     "exactOptionalPropertyTypes": true
   },
-  "include": ["src", "exports", "tests", "playwright", "*.config.ts"]
+  "include": ["src", "exports", "test", "*.config.ts"]
 }

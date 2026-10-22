@@ -1,8 +1,8 @@
 import { defineConfig, type ReporterDescription } from "@playwright/test";
+import { environment } from "./test/environment.ts";
 
 const CI = !!process.env["CI"];
 const reportDir = `./reports`;
-const galleryURL = "http://127.0.0.1:3100/playwright/gallery/index.html";
 
 const localReporters: ReporterDescription[] = [
   ["list"],
@@ -23,13 +23,13 @@ export default defineConfig({
   outputDir: `${reportDir}/artifacts`,
   reporter: CI ? ciReporters : localReporters,
   use: {
-    baseURL: galleryURL,
+    baseURL: environment.baseUrl,
     reuseContext: true,
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "npm run serve:gallery",
-    url: galleryURL,
+    command: "npm run serve",
+    url: environment.baseUrl,
     reuseExistingServer: !CI,
   },
 });
