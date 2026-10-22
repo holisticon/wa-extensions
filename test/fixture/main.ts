@@ -13,7 +13,7 @@ declare global {
   }
 }
 
-const stories = import.meta.glob<StoryModule>("../../src/**/*stories.ts");
+const stories = import.meta.glob<StoryModule>("../../src/**/*story.ts");
 const storyPaths = Object.keys(stories);
 const root = document.getElementById("root")!;
 let currentStory: Story | null = null;
@@ -34,7 +34,7 @@ window.unmount = async () => {
 };
 
 function fileToStoryId(file: string): string {
-  return file.replace("../../src/", "").replace(/\.stories\.ts$/, "");
+  return file.replace("../../src/", "").replace(/\.story\.ts$/, "");
 }
 
 async function importStory(id: string): Promise<Story> {

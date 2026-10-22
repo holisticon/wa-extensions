@@ -1,5 +1,5 @@
 import { expect, test } from "../../../test/test.ts";
-import type * as stories from "./greeting.stories.ts";
+import type * as stories from "./greeting.story.ts";
 
 test("displays a default greeting", async ({ mount }) => {
   const root = await mount<typeof stories.Default>("greeting/Default");
