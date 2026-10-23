@@ -38,7 +38,7 @@
   "scripts": {
     "build": "rm -rf ./dist && tsc -p tsconfig.build.json",
     "format": "prettier --write .",
-    "lint": "prettier -c . && tsc --noEmit",
+    "lint": "tsc --noEmit && prettier -c .",
     "serve": "node ./test/server.ts",
     "test": "playwright test"
   },
