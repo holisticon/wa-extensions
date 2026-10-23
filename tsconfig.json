@@ -2,8 +2,10 @@
   "$schema": "https://json.schemastore.org/tsconfig.json",
   "compilerOptions": {
     /* Language and Environment */
-    "target": "ESNext",
+    "target": "ES2025",
     "skipLibCheck": true,
+    "importHelpers": true,
+    "experimentalDecorators": true,
 
     /* Modules */
     "module": "NodeNext",
@@ -23,5 +25,5 @@
     "allowUnreachableCode": false,
     "exactOptionalPropertyTypes": true
   },
-  "include": ["src", "exports", "test"]
+  "include": ["src", "exports", "test", "*.config.ts"]
 }

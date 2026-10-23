@@ -8,5 +8,5 @@
     "sourceMap": true
   },
   "include": ["src", "exports"],
-  "exclude": ["**/*.test.*"]
+  "exclude": ["**/*.test.*", "**/*.story.*"]
 }
