@@ -1,4 +1,11 @@
-import { nothing, render, type TemplateResult } from "lit";
+import {
+  nothing,
+  render,
+  type RenderOptions,
+  type RenderRootNode,
+  type RootPart,
+  type TemplateResult,
+} from "lit";
 import "@awesome.me/webawesome/dist/styles/webawesome.css";
 import "@awesome.me/webawesome/dist/components/page/page.js";
 
@@ -8,6 +15,11 @@ type MountParams = { story: string; props?: Record<string, unknown> };
 
 declare global {
   interface Window {
+    render: (
+      template: TemplateResult,
+      container: RenderRootNode,
+      options?: RenderOptions,
+    ) => RootPart;
     mount(params: MountParams): Promise<void>;
     unmount(): Promise<void>;
   }
@@ -17,6 +29,19 @@ const stories = import.meta.glob<StoryModule>("../../src/**/*story.ts");
 const storyPaths = Object.keys(stories);
 const root = document.getElementById("root")!;
 let currentStory: Story | null = null;
+
+window.render = (template, ...args) => {
+  // lit-html assigns a `raw` property to the `strings` array in a `TemplateResult`.
+  // When the template is serialized by Playwright and passed from the Node.js
+  // process to the browser, this property is lost. Thus Lit complains about
+  // "faking a template string array and something about XSS attacks" and
+  // refuses to render the template. The `raw` and the `strings` arrays appear to
+  // have the same content. And indeed, just assigning `raw` on the fly does
+  // the trick...
+  // @ts-expect-error "raw" is a readonly property
+  template.strings.raw = template.strings;
+  return render(template, ...args);
+};
 
 window.mount = async ({ story: id, props = {} }) => {
   const story = await importStory(id);
