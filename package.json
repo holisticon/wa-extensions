@@ -3,9 +3,10 @@
   "name": "@holisticon/wa-extensions",
   "type": "module",
   "version": "0.0.0",
-  "private": true,
+  "license": "Apache-2.0",
   "author": "Holisticon AG <info@holisticon.de>",
   "description": "Extensions for Web Awesome.",
+  "repository": "github:holisticon/wa-extensions",
   "files": [
     "dist",
     "exports",
@@ -19,10 +20,6 @@
     ".": {
       "types": "./dist/exports/main.d.ts",
       "default": "./dist/exports/main.js"
-    },
-    "./components/*.js": {
-      "types": "./dist/exports/components/*.d.ts",
-      "default": "./dist/exports/components/*.js"
     }
   },
   "devEngines": {
@@ -40,7 +37,8 @@
     "format": "prettier --write .",
     "lint": "tsc --noEmit && prettier -c .",
     "serve": "node ./test/server.ts",
-    "test": "playwright test"
+    "test": "playwright test",
+    "version": "changeset version && npm i"
   },
   "dependencies": {
     "lit": "^3.3.3",
@@ -50,6 +48,8 @@
     "@awesome.me/webawesome": "^3.14.0"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5",
     "prettier": "^3.9.10",
