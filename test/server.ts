@@ -7,6 +7,11 @@ const server = await createServer({
   configFile: false,
   root: fileURLToPath(import.meta.resolve("./fixture")),
   mode: "production",
+  // Discover lazy stories before the first mount, avoiding re-optimization of shared custom elements.
+  optimizeDeps: {
+    entries: ["index.html", "../../src/**/*.story.ts"],
+    exclude: ["@awesome.me/webawesome"],
+  },
   server: { port: environment.port, strictPort: true, hmr: false },
 });
 
