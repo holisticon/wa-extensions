@@ -37,7 +37,8 @@
     "format": "prettier --write .",
     "lint": "tsc --noEmit && prettier -c .",
     "serve": "node ./test/server.ts",
-    "test": "playwright test"
+    "test": "playwright test",
+    "version": "changeset version && npm i"
   },
   "dependencies": {
     "lit": "^3.3.3",
