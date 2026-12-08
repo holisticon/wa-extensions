@@ -3,8 +3,10 @@
   "name": "@holisticon/wa-extensions",
   "type": "module",
   "version": "0.0.0",
+  "license": "Apache-2.0",
   "author": "Holisticon AG <info@holisticon.de>",
   "description": "Extensions for Web Awesome.",
+  "repository": "github:holisticon/wa-extensions",
   "files": [
     "dist",
     "exports",
@@ -18,10 +20,6 @@
     ".": {
       "types": "./dist/exports/main.d.ts",
       "default": "./dist/exports/main.js"
-    },
-    "./components/*.js": {
-      "types": "./dist/exports/components/*.d.ts",
-      "default": "./dist/exports/components/*.js"
     }
   },
   "devEngines": {
