@@ -1,0 +1,5 @@
+{
+  "$schema": "../node_modules/@changesets/config/schema.json",
+  "changelog": ["@changesets/changelog-github", { "repo": "holisticon/wa-extensions" }],
+  "access": "public"
+}
