@@ -92,6 +92,7 @@ The table lists component-specific finding methods in addition to the shared met
 
 | Component | Additional "Find by" methods | Actions component | Child finder properties |
 | --- | --- | --- | --- |
+| `badge` | — | — | — |
 | `button` | `byName` (button or link) | `click` | — |
 | `input` | `byName` (textbox, searchbox, or spinbutton), `byLabel`, `byPlaceholder` | `fill`, `clear` | — |
 | `checkbox` | `byName`, `byLabel` | `check`, `uncheck`, `setChecked` | — |
@@ -211,6 +212,14 @@ await expect(updates.parts.checkbox).toBeChecked();
 ```
 
 Part names use camelCase, with `__` separating forwarded nested parts, such as `select.parts.tag__removeButton__button`. A part locator can match zero or multiple elements depending on configuration. Parts are not slots: a part implemented as a slot may display assigned content without having DOM text itself. Assert that content on the appropriate Web Awesome element or control instead.
+
+Badges expose `parts.badge`, `parts.start`, and `parts.end`. Find them by text or the other shared finders and assert their content on `root`; the internal `status` role does not derive an accessible name from the badge's text.
+
+```ts
+const badge = wa(page).badge.byText("New", { exact: true });
+await expect(badge.root).toBeVisible();
+await expect(badge.root).toHaveAttribute("variant", "success");
+```
 
 Actions use real clicks, keyboard input, and native Playwright operations. They use your configured Playwright defaults and accept explicit action options where supported. `input.clear()` edits the value rather than clicking its clear button; `tag.remove()` clicks the remove button, leaving the application responsible for removing the tag.
 

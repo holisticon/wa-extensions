@@ -1,3 +1,4 @@
+export type { BadgeComponent } from "../src/playwright/badge/badge.ts";
 export type { CheckboxComponent } from "../src/playwright/checkbox/checkbox.ts";
 export type { InputComponent } from "../src/playwright/input/input.ts";
 export type { OptionComponent } from "../src/playwright/select/option.ts";

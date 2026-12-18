@@ -1,4 +1,5 @@
 import type { Scope } from "./locators.ts";
+import { BadgeFinder } from "./badge/badge.ts";
 import { ButtonFinder } from "./button/button.ts";
 import { DropdownFinder } from "./dropdown/dropdown.ts";
 import { DialogFinder } from "./dialog/dialog.ts";
@@ -21,6 +22,7 @@ import { TagFinder } from "./tag/tag.ts";
  */
 export function wa(scope: Scope) {
   return {
+    badge: new BadgeFinder(scope),
     button: new ButtonFinder(scope),
     dropdown: new DropdownFinder(scope),
     dialog: new DialogFinder(scope),
