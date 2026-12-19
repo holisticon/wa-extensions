@@ -1,42 +1,38 @@
 # AGENTS.md
 
-## Playwright helpers
+This package provides Web Awesome extensions, including the `@holisticon/wa-extensions/playwright` helpers. See [README.md](./README.md) for the consumer API and examples.
 
-- Inspect the installed Web Awesome implementation and its public documentation before designing a helper. Verify actual Playwright roles, slots, parts, and clickable surfaces; Chrome DevTools accessibility roles are not necessarily Playwright query roles.
-- Follow the existing `wa(scope)` / `ComponentFinder` pattern. Accept `Page`, `Locator`, and `FrameLocator` scopes; keep discovery synchronous, lazy, strict, and valid after host replacement. Return the custom-element host as `root`.
-- Preserve native Playwright matching, regex/exact options, configured test IDs, and distinctions between accessible names, labels, placeholders, and form `name` attributes. Do not invent role or slotted-label fallbacks.
-- Offer only finders with a meaningful native matching target. A component can have different roles depending on its configuration (e.g. a button with `href` renders a link); `byName` must account for supported variants. A trigger's accessible name does not automatically name its parent container.
-- Expose named, parent-scoped child finders (e.g. `select.options`, `group.radios`), not a generic children API. Parent-only children have no top-level `wa` finder. Respect ownership so child queries cannot escape into another component or nested group.
-- Child discovery must not open or otherwise interact with its parent. Keep opening dropdowns and submenus explicit in tests.
-- Keep each parent component's implementation, stories, and tests together under `src/playwright/<component>/`. Put parent-only child helpers there as separate modules; integrate their scenarios into the parent's stories/tests. Keep reusable standalone components separate. Stories and tests remain separate files (browser vs. Node).
-- Keep `exports/playwright.ts` re-export-only: `wa` is the runtime entry point; component objects are type-only exports. Keep implementation helpers and option types internal.
+## Setup and checks
 
-## Minimal behavior
+- From the repo root, use the Node and npm versions declared under `devEngines` ([package.json](./package.json)). Run `npm ci` to install dependencies and `npx playwright install chromium` if the browser is missing.
+- For code changes, run `npm run lint` and `npx tsc -p tsconfig.build.json` to check declarations. Run the affected browser tests, for example `npm test -- src/playwright/select/select.test.ts`. For Markdown-only edits, use `npx prettier --check AGENTS.md` (or pass the changed files).
+- Playwright starts the story server via [playwright.config.ts](./playwright.config.ts). Run `npm test` for the full suite; see the [CI workflow](./.github/workflows/ci.yml) for the full build sequence. CI rejects tests that pass only on retry. Report setup or teardown failures separately from test results.
+- Keep public CI usable without Pro credentials. Web Awesome Free is a dev dependency; Free, Pro, and Playwright are optional peers with matching keys in `peerDependencies` and `peerDependenciesMeta`.
 
-- **Do not be overly defensive.** Delegate directly to native Playwright actions and their option signatures wherever possible. Do not duplicate actionability checks, add speculative nested-control restrictions, or assert outcomes inside action helpers.
-- Retain state reads only for required behavior such as idempotency and multi-selection replacement. Add synchronization only for a demonstrated need; distinguish necessary waiting from redundant assertions. Do not silently change existing contracts to simplify code.
-- Use real UI interactions. Do not assign component state or dispatch synthetic events to simulate user actions. Leave assertions and application-owned effects to tests.
-- Use Playwright's configured defaults and forward explicit timeouts. Do not add fixed default timeouts, shared timeout budgets, forced clicks, or retry frameworks.
-- Expose only useful, documented CSS parts as native locators with readable camelCase names. Link every `parts` property to its component documentation's `#css-parts` section. Parts are not slots; omit deprecated aliases and obvious or legacy implementation commentary.
-- Map forwarded `exportparts` explicitly through the nested component; `::part()` is a styling mechanism, not a locator selector. Part locators may match zero or multiple elements. A part implemented as a `<slot>` may have no DOM text despite displaying assigned content; assert the appropriate host or control when checking that content.
-- Escape dynamic CSS values, not hardcoded part names. Reuse existing utilities instead of introducing parallel abstractions or convenience methods without a concrete need.
+## Where to make changes
+
+- Colocate each helper, browser story, and Node test under `src/playwright/<component>/`. Keep parent-only child helpers in separate modules alongside the parent and cover them in the parent's stories and tests. Give reusable standalone helpers their own directories.
+- Keep [exports/playwright.ts](./exports/playwright.ts) re-export-only: `wa` is the sole runtime export; component classes are type-only exports. Keep implementation helpers and option types internal.
+
+## Playwright helper contracts
+
+- Before designing a helper, inspect the installed Web Awesome implementation and [public docs](https://webawesome.com/docs/). Verify roles in Playwright, not just DevTools, and check slots, parts, and actual interaction targets.
+- Follow [`wa(scope)`](./src/playwright/wa.ts) and [`ComponentFinder`](./src/playwright/locators.ts). Accept `Page`, `Locator`, and `FrameLocator`; expose the custom-element host as `root`. Keep ordinary finders synchronous and locators lazy and strict, including after host replacement. [`popover.byTrigger`](./src/playwright/popover/popover.ts) is an explicit exception: it reads the trigger's current ID asynchronously but returns a lazy popover locator without clicking the trigger.
+- Offer finders only for meaningful native matches. Preserve regex/exact options and configured test IDs. Distinguish accessible names, associated labels, placeholders, and form `name` attributes. Account for supported role variants (see [the button finder](./src/playwright/button/button.ts)); don't invent role or slotted-label fallbacks or infer a container's name from its trigger.
+- Use named child finders such as `select.options` and `group.radios`, not a generic children API. Respect direct ownership across nested components. Parent-only children have no top-level `wa` finder. Discovery never opens the parent; tests open dropdowns and submenus explicitly.
+- Delegate user interactions to native Playwright actions and options. Use configured defaults and forward explicit timeouts; don't add fixed timeout defaults, shared timeout budgets, forced clicks, retries, or duplicate actionability checks.
+- Read state or add synchronization only when required by the helper's contract, such as for idempotency or replacing a selection. Preserve existing behavior; avoid speculative nested-control restrictions. Helpers do not assert outcomes or apply effects owned by the application.
+- Expose only useful, documented CSS parts as native locators. Use camelCase per segment and `__` between forwarded levels; see [the select helper](./src/playwright/select/select.ts). Map `exportparts` explicitly through the nested component, not with `::part()`. Omit deprecated aliases, and escape dynamic CSS values rather than fixed part names using the [shared locator utilities](./src/playwright/locators.ts). See the [README's part locator notes](./README.md#native-locators-and-assertions) for slot and matching behavior.
 
 ## Public API documentation
 
-- Add concise, helpful JSDoc to every public class, constructor, method, and function, including finders exposed through `wa` and scoped child finders. Document public properties such as `root`, `parts`, and child finders where their purpose or scope matters.
-- Use consistent present-tense wording: "Finds" for discovery, "Creates" for factories and constructors, and concrete action verbs such as "Clicks", "Checks", or "Opens" for interactions. Describe observable behavior rather than implementation details or restating the signature.
-- Assume familiarity with Playwright. Document helper-specific behavior and meaningful deviations; do not explain inherited matching, actionability, strictness, timeout, or option semantics unless they differ from Playwright.
-- Match the style and detail level of neighboring APIs. Prefer one concise sentence; add detail only for non-obvious behavior, prerequisites, or ownership.
-- Avoid implementation narration and lists of things a method does not do unless they prevent a likely misunderstanding.
-- Explain meaningful distinctions and prerequisites: accessible names versus form `name` attributes, parent ownership, explicit opening of menus, idempotency, and application-owned cancellation or effects. Keep descriptions aligned with the implementation and native Playwright behavior.
-- Add short, realistic `@example` blocks only when they clarify usage beyond the signature and description. Use the public `wa` API rather than constructing internal helpers. Add method-level examples only when they demonstrate something not already clear from the class-level example; do not duplicate examples.
-- Do not add `@param` or `@returns` descriptions. Keep types in TypeScript signatures and describe only useful behavior or constraints in prose.
-- Review documentation whenever the API changes. Replace unclear, outdated, or inconsistent JSDoc, preserve CSS-parts documentation links, and ensure examples remain valid for the documented behavior.
+- Add concise JSDoc to every public class, constructor, method, and function, including top-level and scoped finders. Document public properties where purpose or scope matters, and link each `parts` property to its Web Awesome component's `#css-parts` section.
+- Use present-tense verbs such as “Finds,” “Creates,” and “Clicks.” Describe observable behavior, prerequisites, ownership, or differences from Playwright rather than restating signatures or explaining native behavior. Do not add `@param` or `@returns` descriptions.
+- Add short `@example` blocks using the public `wa` API when they clarify usage. Don't repeat class examples on methods. Update affected JSDoc and README examples when the API changes.
 
-## Verification
+## Browser tests
 
-- Import `test` and `expect` from `test/test.ts`; import Playwright-specific utilities directly from Playwright. Exercise real components through the story server.
-- Preserve coverage when moving code. Test relevant behavior: matching/scoping, strictness, delayed rendering, replacement, disabled states, events, and component-specific interactions.
-- When moving stories or tests, update relative imports, gallery story IDs (including IDs inside frame setup), and documentation paths. Verify discovery through the story server, not just TypeScript compilation.
-- Run `npm run lint`, declaration generation (`tsc -p tsconfig.build.json`), and affected browser tests. Distinguish passing tests from setup/teardown failures; do not report a failed runner as an entirely successful run. Keep relevant API documentation current.
-- Public CI must work without Pro credentials: Free is a development dependency; Free, Pro, and Playwright peers remain optional with matching dependency/metadata names.
+- Import `test` and `expect` from [test/test.ts](./test/test.ts), and Playwright utilities directly from Playwright. Exercise real components through the story server.
+- Use real UI interactions to exercise user behavior; don't substitute state assignment or synthetic events for user actions. Assert the resulting state and application-owned effects in the test.
+- Preserve existing coverage when moving code. Cover matching, scoping, strictness, delayed rendering, host replacement, disabled states, and real events where relevant to the change.
+- When moving stories or tests, update imports, story IDs (including inside frames), and documentation links. Verify that the story server can load the moved stories, not just that TypeScript compiles.
