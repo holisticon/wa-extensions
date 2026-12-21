@@ -8,6 +8,7 @@ import { CheckboxFinder } from "./checkbox/checkbox.ts";
 import { RadioGroupFinder } from "./radio-group/radio-group.ts";
 import { SelectFinder } from "./select/select.ts";
 import { TagFinder } from "./tag/tag.ts";
+import { ToastFinder } from "./toast/toast.ts";
 
 /**
  * Creates lazy Web Awesome finders scoped to a Playwright page, locator, or frame locator.
@@ -30,5 +31,6 @@ export function wa(scope: Scope) {
     radioGroup: new RadioGroupFinder(scope),
     select: new SelectFinder(scope),
     tag: new TagFinder(scope),
+    toast: new ToastFinder(scope),
   };
 }
