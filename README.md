@@ -98,6 +98,7 @@ The table lists component-specific finding methods in addition to the shared met
 | `radioGroup` | `byName`, `byLabel` | `selectOption` | `radios` |
 | `select` | `byName` (combobox), `byLabel`, `byPlaceholder` | `open`, `close`, `clear`, `selectOption` | `options`, `tags` |
 | `tag` | — | `remove` | — |
+| `toast` | — | `dismissAll` | `items` |
 | `dropdown` | — | `open`, `close`, `selectItem` | `items` |
 | `dialog` | `byName`, `byLabel` | `close` | — |
 | `popover` | `byTrigger` (async) | `close` | — |
@@ -147,6 +148,23 @@ await delivery.radios.byName("Express", { exact: true }).check();
 
 await countries.tags.byText("France", { exact: true }).remove();
 ```
+
+### Toast notifications
+
+Trigger notifications through the application, then find them by their message within the owning stack. The visible notifications are separate from Web Awesome's live regions, so match the item text rather than an `alert` or `status` role.
+
+```ts
+const toast = wa(page).toast.byTestId("notifications");
+const saved = toast.items.byText("Changes saved", { exact: true });
+
+await expect(saved.root).toBeVisible();
+await saved.dismiss();
+await expect(saved.root).toHaveCount(0);
+
+await toast.dismissAll();
+```
+
+`dismiss()` and `dismissAll()` click the native close buttons and accept Playwright click options. They do not wait for removal.
 
 ### Dropdowns and submenus
 

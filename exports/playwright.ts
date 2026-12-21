@@ -11,3 +11,5 @@ export type { DropdownComponent } from "../src/playwright/dropdown/dropdown.ts";
 export type { DropdownItemComponent } from "../src/playwright/dropdown/dropdown-item.ts";
 export type { DialogComponent } from "../src/playwright/dialog/dialog.ts";
 export type { PopoverComponent } from "../src/playwright/popover/popover.ts";
+export type { ToastItemComponent } from "../src/playwright/toast/toast-item.ts";
+export type { ToastComponent } from "../src/playwright/toast/toast.ts";
